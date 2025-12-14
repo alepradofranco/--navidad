@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navidad Elegante</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(180deg, #00111f, #00334d);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+        }
+
+        /* Estrellas */
+        .star {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite alternate;
+        }
+
+        @keyframes twinkle {
+            from { opacity: 0.2; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1.3); }
+        }
+
+        /* Árbol navideño */
+        .tree {
+            position: relative;
+            width: 0;
+            height: 0;
+            border-left: 80px solid transparent;
+            border-right: 80px solid transparent;
+            border-bottom: 120px solid #0f0;
+            margin-bottom: 20px;
+            animation: glow 2s infinite alternate;
+        }
+
+        .tree::before, .tree::after {
+            content: "";
+            position: absolute;
+            left: -60px;
+            width: 0;
+            height: 0;
+            border-left: 60px solid transparent;
+            border-right: 60px solid transparent;
+        }
+
+        .tree::before {
+            top: -80px;
+            border-bottom: 100px solid #0f0;
+        }
+
+        .tree::after {
+            top: -150px;
+            border-bottom: 80px solid #0f0;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 5px #0f0); }
+            to { filter: drop-shadow(0 0 15px #0f0); }
+        }
+
+        /* Tronco */
+        .trunk {
+            width: 40px;
+            height: 50px;
+            background: #5a3e1b;
+            margin: 0 auto;
+            border-radius: 5px;
+        }
+
+        /* Mensaje */
+        h1 {
+            text-align: center;
+            font-size: 2.5em;
+            margin-top: 20px;
+            animation: shine 2s infinite alternate;
+        }
+
+        @keyframes shine {
+            from { text-shadow: 0 0 10px gold; }
+            to { text-shadow: 0 0 25px yellow; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Estrellas aleatorias -->
+    <script>
+        for (let i = 0; i < 60; i++) {
+            const star = document.createElement("div");
+            star.classList.add("star");
+            star.style.top = Math.random() * 100 + "vh";
+            star.style.left = Math.random() * 100 + "vw";
+            star.style.animationDuration = (Math.random() * 2 + 1) + "s";
+            document.body.appendChild(star);
+        }
+    </script>
+
+    <div>
+        <div class="tree"></div>
+        <div class="trunk"></div>
+        <h1>🎄 Feliz Navidad 🎄<br>Que la paz y la magia te acompañen</h1>
+    </div>
+
+</body>
+</html>
